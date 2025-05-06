@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Resume Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+
+  <h1 class="text-3xl font-bold mb-6">Smart Resume Analyzer </h1>
+
+  <form id="uploadForm" class="flex flex-col gap-4 w-full max-w-lg">
+    <input type="file" name="resume" required class="p-2 border rounded">
+    <textarea name="job_description" placeholder="Paste job description (optional)" class="p-2 border rounded"></textarea>
+    <button type="submit" class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Analyze Resume</button>
+  </form>
+
+  <div id="resumeGlow" class="mt-10 hidden w-64 h-80 border-4 border-blue-400 rounded-lg flex items-center justify-center text-xl font-bold glow">
+    Resume Analyzing...
+  </div>
+
+  <div id="result" class="mt-6 bg-white p-4 rounded-lg shadow w-full max-w-2xl hidden"></div>
+
+<script>
+  const form = document.getElementById('uploadForm');
+  const resultDiv = document.getElementById('result');
+  const glowDiv = document.getElementById('resumeGlow');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    resultDiv.classList.add('hidden');
+    glowDiv.classList.remove('hidden');
+
+    const formData = new FormData(form);
+    const res = await fetch('/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+
+    glowDiv.classList.add('hidden');
+    resultDiv.classList.remove('hidden');
+    resultDiv.innerText = data.feedback;
+  });
+</script>
+
+</body>
+</html>
+

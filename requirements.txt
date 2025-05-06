@@ -1,0 +1,7 @@
+# requirements.txt
+Flask
+pdfminer.six
+docx2txt
+pytesseract
+Pillow
+google-generativeai
